@@ -55,8 +55,6 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:11.5px;letter-spacing:.02em;border-radius:4px;padding:1px 6px;background:var(--accent-soft);color:var(--accent)}
 .tag.off{background:var(--official-soft);color:var(--official)}
-.src{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
-.src.u{border-color:var(--accent);color:var(--accent)}
 .note{font-size:13px;margin-top:6px;color:var(--fg);opacity:.85}
 .note.warn{color:var(--warn);opacity:1}
 .empty{color:var(--muted);padding:30px 0}
@@ -168,7 +166,6 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 <script>
 let EVENTS = [];
 const CITY = {SYD:{name:'Sydney',slug:'sydney'},ATL:{name:'Atlanta',slug:'atlanta'},PAR:{name:'Paris',slug:'paris'}};
-const SRC = {E:'E14',G:'Guide',L:'LinkedIn',U:'Your list',C:'Community'};
 const TYPES = ['Official','Happy Hour','Dinner','Lunch','Breakfast','Reception','Networking','Fireside','Workshop','Active','Booth'];
 const LABEL = {Fireside:'Talk / panel','Happy Hour':'Happy hour',Active:'Run / outdoors',Booth:'Booth / 1:1'};
 let state = {city:'SYD', types:new Set(), days:new Set(), q:''};
@@ -217,9 +214,8 @@ function render(){
     if(e.d!==cur){ if(cur!==null) html+='</section>'; cur=e.d; const [w,dt]=dayLabel(e.c,e.d); html+=`<section class="day"><h2>${w} <small>${dt}</small></h2>`; }
     const title = e.u ? `<a class="title" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : `<span class="title">${esc(e.t)}</span>`;
     const tags = e.g.map(t=>`<span class="tag${t==='Official'?' off':''}">${esc(LABEL[t]||t)}</span>`).join('');
-    const srcs = e.src.map(s=>`<span class="src${s==='U'?' u':''}">${SRC[s]}</span>`).join('');
     const warn = /differ|lists|check|unconfirmed|Crossed out|closed|Sold out|Full/i.test(e.n);
-    html+=`<article class="ev"><div class="time">${timeLabel(e)}</div><div class="body">${title}<div class="meta">${esc(e.h)} · ${esc(e.v)}</div><div class="tags">${tags}${srcs}</div>${e.n?`<div class="note${warn?' warn':''}">${esc(e.n)}</div>`:''}</div></article>`;
+    html+=`<article class="ev"><div class="time">${timeLabel(e)}</div><div class="body">${title}<div class="meta">${esc(e.h)} · ${esc(e.v)}</div><div class="tags">${tags}</div>${e.n?`<div class="note${warn?' warn':''}">${esc(e.n)}</div>`:''}</div></article>`;
   }
   html+='</section>'; main.innerHTML=html;
 }
@@ -315,7 +311,7 @@ function fromHash(){ const h=(location.hash||'').slice(1); const code=Object.key
 window.addEventListener('hashchange',fromHash);
 const CODE = {Sydney:'SYD',Atlanta:'ATL',Paris:'PAR'};
 fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
-  EVENTS = data.map(e=>({c:CODE[e.city],d:e.day,s:e.start,e:e.end,t:e.title,h:e.host,v:e.venue,u:e.link,g:e.tags,src:e.sources,n:e.note||''}));
+  EVENTS = data.map(e=>({c:CODE[e.city],d:e.day,s:e.start,e:e.end,t:e.title,h:e.host,v:e.venue,u:e.link,g:e.tags,n:e.note||''}));
   fromHash();
 }).catch(()=>{ document.getElementById('list').innerHTML='<p class="empty">Could not load events.json.</p>'; });
 </script>

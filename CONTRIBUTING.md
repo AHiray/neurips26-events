@@ -6,7 +6,7 @@ Thanks for helping keep this list useful. Every event lives in one file, [`event
 
 1. Open [`events.json`](events.json) and click the pencil icon. GitHub will fork the repo for you.
 2. Copy an existing line for the same city and edit it. Keep the comma between lines and none after the last line.
-3. Open a pull request. A check runs on it automatically; fix anything it reports.
+3. Open a pull request. Checks run on it automatically: every field is valid, and every new or changed link opens. Fix anything they report.
 
 ## Fields
 
@@ -18,9 +18,8 @@ Thanks for helping keep this list useful. Every event lives in one file, [`event
 | `title` | Event name as the organizer writes it | `"Robotics Founders Dinner"` |
 | `host` | Organizer(s) | `"Acme AI, Foo Ventures"` |
 | `venue` | Venue name or area | `"Barangaroo"` |
-| `link` | Public `https://` page with the details | `"https://luma.com/abc123"` |
+| `link` | Required. Public `https://` page with the details | `"https://luma.com/abc123"` |
 | `tags` | One or more from the list below | `["Dinner", "Networking"]` |
-| `sources` | Where the listing came from; use `"C"` for your addition | `["C"]` |
 | `note` | Short extra detail: invite only, sold out, waitlist | `"Invite only"` |
 
 ### Tags
@@ -39,10 +38,6 @@ Thanks for helping keep this list useful. Every event lives in one file, [`event
 | `Active` | Run / outdoors |
 | `Booth` | Booth / 1:1 |
 
-### Sources
-
-`E` E14 Fund tracker · `G` NeurIPS attendee guide · `L` LinkedIn post · `U` compiler's own list · `C` community contribution
-
 ## Fix or remove an event
 
 Edit or delete its line in `events.json` and say why in the pull request (for example, "cancelled per organizer's page").
@@ -51,4 +46,5 @@ Edit or delete its line in `events.json` and say why in the pull request (for ex
 
 ```
 node scripts/validate.js
+node scripts/check-links.js
 ```
