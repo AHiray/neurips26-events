@@ -2,10 +2,10 @@ name: Validate events
 
 on:
   pull_request:
-    paths: ['events.json', 'scripts/validate.js']
+    paths: ['events.json', 'scripts/**']
   push:
     branches: [main]
-    paths: ['events.json', 'scripts/validate.js']
+    paths: ['events.json', 'scripts/**']
 
 permissions:
   contents: read
@@ -15,7 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/validate.js
+      - name: Check fields
+        run: node scripts/validate.js
+      - name: Check that new or changed links open
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git show "origin/${{ github.base_ref }}:events.json" > /tmp/base.json || true
+          else
+            git show "${{ github.event.before }}:events.json" > /tmp/base.json 2>/dev/null || true
+          fi
+          node scripts/check-links.js /tmp/base.json
