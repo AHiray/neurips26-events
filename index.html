@@ -255,7 +255,8 @@ function updateHero(){
   const text='NeurIPS 2026 side events across Sydney, Atlanta and Paris: '+EVENTS.length+' in one list.';
   const link=PAGE_URL+'#'+CITY[state.city].slug;
   document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(link);
-  document.getElementById('share-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link);
+  const li='NeurIPS 2026 side events in one place: '+EVENTS.length+' across Sydney, Atlanta and Paris.\n\nFilter by city, day and type (dinners, happy hours, workshops, talks). The list is open source, so you can add a missing event on GitHub.\n\n'+link;
+  document.getElementById('share-li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(li);
   tick();
 }
 function tick(){
