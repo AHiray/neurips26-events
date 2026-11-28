@@ -10,9 +10,9 @@ Link to one city with `#sydney`, `#atlanta` or `#paris`.
 
 Missing an event, or spotted a wrong time? Edit [`events.json`](events.json) and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the fields.
 
-## Credits
+## Acknowledgments and Curation
 
-The starting list draws on the [E14 Fund NeurIPS events](https://www.e14.vc/neurips) tracker and the [NeurIPS 2026 attendee guide](https://neurips-sydney-2026.netlify.app/).
+Most events come from public LinkedIn posts. Additional events come from the [E14 Fund NeurIPS events](https://www.e14.vc/neurips) tracker and the [NeurIPS 2026 attendee guide](https://neurips-sydney-2026.netlify.app/).
 
 ## Files
 
