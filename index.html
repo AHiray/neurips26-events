@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,18 +8,18 @@
 <meta property="og:title" content="NeurIPS 2026 Side Events">
 <meta property="og:description" content="Side events across Sydney, Atlanta and Paris in one list.">
 <meta property="og:url" content="https://smsnobin77.github.io/neurips26-events/">
+<script>try{if(localStorage.getItem('n26-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one column agenda; sticky city switcher + filters; days as dated sections, events as time-indexed rows */
 :root{
-  --bg:#f5f6f8; --surface:#ffffff; --fg:#151a24; --muted:#5b6474; --line:#dfe3ea;
+  --bg:#ffffff; --surface:#ffffff; --hover:#f5f7fa; --fg:#151a24; --muted:#5b6474; --line:#dfe3ea;
   --accent:#2c4bd6; --accent-soft:#e7ecff; --official:#0f7a5c; --official-soft:#e2f4ec;
   --warn:#9a5b00; --warn-soft:#fff2dc;
   --font-display:"Schibsted Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f131b;--surface:#161b25;--fg:#e8ebf2;--muted:#98a2b5;--line:#283041;--accent:#8ea2ff;--accent-soft:#1f2850;--official:#5fd0a8;--official-soft:#123228;--warn:#f0b65c;--warn-soft:#352812;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f131b;--surface:#161b25;--fg:#e8ebf2;--muted:#98a2b5;--line:#283041;--accent:#8ea2ff;--accent-soft:#1f2850;--official:#5fd0a8;--official-soft:#123228;--warn:#f0b65c;--warn-soft:#352812;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0f131b;--surface:#161b25;--hover:#161b25;--fg:#e8ebf2;--muted:#98a2b5;--line:#283041;--accent:#8ea2ff;--accent-soft:#1f2850;--official:#5fd0a8;--official-soft:#123228;--warn:#f0b65c;--warn-soft:#352812;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -60,6 +60,7 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 .empty{color:var(--muted);padding:30px 0}
 .credit{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;font-size:14px;color:var(--h-muted)}
 .credit b{color:var(--h-fg);font-weight:600}
+.hero .credit{width:fit-content;margin-inline:auto;padding:5px 6px 5px 16px;border-radius:999px;background:var(--h-panel);border:1px solid var(--h-line);backdrop-filter:blur(6px)}
 .foot{border-top:1px solid var(--line);padding-block:8px 40px;text-align:center}
 .foot .credit{color:var(--muted);margin-top:20px}
 .foot .credit b{color:var(--fg)}
@@ -68,36 +69,40 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 .contrib{margin:10px 0 0;color:var(--muted);font-size:13px}
 .contrib a{color:var(--accent)}
 @media (max-width:560px){.ev{grid-template-columns:1fr;gap:4px}.time{padding-top:0}}
-@media (prefers-reduced-motion:no-preference){.ev{transition:background .15s}.ev:hover{background:var(--surface)}}
+@media (prefers-reduced-motion:no-preference){.ev{transition:background .15s}.ev:hover{background:var(--hover)}}
 
 /* Hero: a departures board for the three host cities; dark in both themes */
-.hero{--h-fg:#eef1f7;--h-muted:#9aa4ba;--h-line:rgba(255,255,255,.12);--h-panel:rgba(7,9,18,.78);--h-accent:#5fd6cf;
-  position:relative;overflow:hidden;color:var(--h-fg);background:radial-gradient(700px 420px at 12% 105%,rgba(255,150,80,.34),transparent 70%),radial-gradient(700px 420px at 50% 110%,rgba(255,110,160,.30),transparent 70%),radial-gradient(700px 420px at 88% 105%,rgba(60,200,200,.34),transparent 70%),linear-gradient(180deg,#0a0f1e 0%,#121a33 55%,#1b1d38 100%)}
+.hero{--h-fg:#12203a;--h-muted:#4b5a75;--h-line:rgba(18,32,58,.14);--h-panel:rgba(255,255,255,.78);--h-row:rgba(18,32,58,.04);--h-sel:rgba(18,32,58,.07);
+  --c-syd:#0b7f78;--c-atl:#b4530c;--c-par:#b8285f;--h-accent:var(--c-syd);
+  position:relative;overflow:hidden;color:var(--h-fg);background:radial-gradient(600px 300px at 12% 108%,rgba(255,170,110,.35),transparent 70%),radial-gradient(600px 300px at 50% 112%,rgba(255,150,190,.30),transparent 70%),radial-gradient(600px 300px at 88% 108%,rgba(90,210,205,.35),transparent 70%),linear-gradient(180deg,#86c9f7 0%,#bfe3fb 45%,#e9f5fd 80%,#fff7ec 100%)}
+:root[data-theme="dark"] .hero{--h-fg:#eef1f7;--h-muted:#9aa4ba;--h-line:rgba(255,255,255,.12);--h-panel:rgba(7,9,18,.78);--h-row:rgba(255,255,255,.04);--h-sel:rgba(255,255,255,.07);
+  --c-syd:#5fd6cf;--c-atl:#ffa463;--c-par:#ff8bb3;
+  background:radial-gradient(700px 420px at 12% 105%,rgba(255,150,80,.34),transparent 70%),radial-gradient(700px 420px at 50% 110%,rgba(255,110,160,.30),transparent 70%),radial-gradient(700px 420px at 88% 105%,rgba(60,200,200,.34),transparent 70%),linear-gradient(180deg,#0a0f1e 0%,#121a33 55%,#1b1d38 100%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .wrap{position:relative;padding-block:8px 12px}
+.hero .wrap{position:relative;padding-block:12px 16px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--h-muted)}
 .me{display:flex;gap:6px}
 .me a{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--h-line);background:var(--h-panel);color:var(--h-fg)}
 .me a:hover{border-color:var(--h-accent);color:var(--h-accent)}
 .me svg{width:15px;height:15px;fill:currentColor}
-.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;align-items:end;margin-top:6px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;align-items:end;margin-top:16px}
 .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(17px,4.6vw,34px);white-space:nowrap;line-height:1.1;letter-spacing:-.02em;margin:0;color:var(--h-fg)}
 .hero h1 span{color:var(--h-muted);font-weight:600}
 .intro p{margin:0;color:var(--h-muted);font-size:14px;max-width:48ch}
 .intro p b{color:var(--h-fg);font-weight:600}
-.board{margin-top:10px;border:1px solid var(--h-line);border-radius:12px;background:var(--h-panel);backdrop-filter:blur(6px);overflow:hidden}
+.board{margin-top:18px;border:1px solid var(--h-line);border-radius:12px;background:var(--h-panel);backdrop-filter:blur(6px);overflow:hidden}
 .bhead,.brow{display:grid;grid-template-columns:118px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:4px 16px}
 .bhead{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--h-muted);border-bottom:1px solid var(--h-line)}
 .bhead :last-child,.brow .n{text-align:right}
 .brow{width:100%;border:0;border-top:1px solid var(--h-line);background:transparent;color:var(--h-fg);font:inherit;text-align:left;cursor:pointer;position:relative}
 .bhead+.brow{border-top:0}
 .brow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:0}
-.brow:hover{background:rgba(255,255,255,.04)}
-.brow[aria-pressed="true"]{background:rgba(255,255,255,.07)}
+.brow:hover{background:var(--h-row)}
+.brow[aria-pressed="true"]{background:var(--h-sel)}
 .brow[aria-pressed="true"]::before{opacity:1}
 .brow:focus-visible,.me a:focus-visible,.jump:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
 .flaps{display:flex;gap:3px}
-.flap{position:relative;display:grid;place-items:center;width:20px;height:26px;border-radius:3px;background:#05060c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:var(--font-mono);font-weight:500;font-size:15px;color:var(--c)}
+.flap{position:relative;display:grid;place-items:center;width:20px;height:26px;border-radius:3px;background:#05060c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:var(--font-mono);font-weight:500;font-size:15px;color:var(--f)}
 .flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.85)}
 .bcity b{display:block;font-family:var(--font-display);font-size:15px;line-height:1.2;font-weight:700}
 .bcity small{display:block;color:var(--h-muted);font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -105,6 +110,16 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 .st{white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .st.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
 .brow .n{font-family:var(--font-mono);font-size:16px;font-weight:500}
+.tools{display:flex;align-items:center;gap:12px;letter-spacing:.08em}
+.tools a{color:var(--h-fg);text-decoration:none;border-bottom:1px solid var(--h-line)}
+.tools a:hover{color:var(--h-accent);border-bottom-color:var(--h-accent)}
+.theme{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--h-line);background:var(--h-panel);color:var(--h-fg);cursor:pointer;padding:0}
+.theme:hover{border-color:var(--h-accent);color:var(--h-accent)}
+.theme svg{width:15px;height:15px;fill:currentColor}
+.theme .i-sun{display:none}
+:root[data-theme="dark"] .theme .i-sun{display:block}
+:root[data-theme="dark"] .theme .i-moon{display:none}
+.tools a:focus-visible,.theme:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
 .below{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--h-muted)}
 .below a,.jump{color:var(--h-fg);text-decoration:none;border-bottom:1px solid var(--h-line);background:none;border-top:0;border-left:0;border-right:0;font:inherit;padding:0;cursor:pointer}
 .below a:hover,.jump:hover{border-bottom-color:var(--h-accent);color:var(--h-accent)}
@@ -124,18 +139,17 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
 <header class="hero" id="hero">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="topline"><span>NeurIPS 2026 Events</span></div>
+    <div class="topline"><span>NeurIPS 2026 Events</span><div class="tools"><span class="share-k">Share</span><a id="share" href="#" target="_blank" rel="noopener">X ↗</a><a id="share-li" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><button class="theme" id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button></div></div>
     <div class="intro">
       <h1>Side events board <span>for NeurIPS 2026</span></h1>
     </div>
     <div class="board" aria-label="Host cities">
       <div class="bhead" aria-hidden="true"><span>City</span><span>Venue</span><span>Dates</span><span>Local time</span><span>Status</span><span>Events</span></div>
-      <button class="brow" type="button" data-city="SYD" style="--c:#5fd6cf" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">S</span><span class="flap">Y</span><span class="flap">D</span></span><span class="bcity"><b>Sydney</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
-      <button class="brow" type="button" data-city="ATL" style="--c:#ffa463" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">T</span><span class="flap">L</span></span><span class="bcity"><b>Atlanta</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
-      <button class="brow" type="button" data-city="PAR" style="--c:#ff8bb3" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">P</span><span class="flap">A</span><span class="flap">R</span></span><span class="bcity"><b>Paris</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+      <button class="brow" type="button" data-city="SYD" style="--c:var(--c-syd);--f:#5fd6cf" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">S</span><span class="flap">Y</span><span class="flap">D</span></span><span class="bcity"><b>Sydney</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+      <button class="brow" type="button" data-city="ATL" style="--c:var(--c-atl);--f:#ffa463" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">T</span><span class="flap">L</span></span><span class="bcity"><b>Atlanta</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+      <button class="brow" type="button" data-city="PAR" style="--c:var(--c-par);--f:#ff8bb3" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">P</span><span class="flap">A</span><span class="flap">R</span></span><span class="bcity"><b>Paris</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
     </div>
     <div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
-    <div class="below"><button class="jump" id="explore" type="button">Jump to the <span id="h-city">Sydney</span> list ↓</button><a id="share" href="#" target="_blank" rel="noopener">Share on X ↗</a></div>
   </div>
 </header>
 
@@ -229,8 +243,7 @@ const HERO = {
 const ACC={SYD:['#5fd6cf','#06201f'],ATL:['#ffa463','#2a1300'],PAR:['#ff8bb3','#2a0716']};
 const PAGE_URL='https://smsnobin77.github.io/neurips26-events/';
 function updateHero(){
-  document.getElementById('hero').style.setProperty('--h-accent',ACC[state.city][0]);
-  document.getElementById('h-city').textContent=HERO[state.city].label;
+  document.getElementById('hero').style.setProperty('--h-accent','var(--c-'+state.city.toLowerCase()+')');
   document.querySelectorAll('.brow').forEach(r=>{
     const c=r.dataset.city, h=HERO[c];
     r.setAttribute('aria-pressed', c===state.city?'true':'false');
@@ -240,7 +253,9 @@ function updateHero(){
     r.setAttribute('aria-label', h.label+', '+h.venue+', '+h.dates);
   });
   const text='NeurIPS 2026 side events across Sydney, Atlanta and Paris: '+EVENTS.length+' in one list.';
-  document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(PAGE_URL+'#'+CITY[state.city].slug);
+  const link=PAGE_URL+'#'+CITY[state.city].slug;
+  document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(link);
+  document.getElementById('share-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link);
   tick();
 }
 function tick(){
@@ -256,18 +271,35 @@ function tick(){
   });
 }
 setInterval(tick,30000);
-document.getElementById('explore').onclick=()=>document.querySelector('.bar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+(function theme(){
+  const root=document.documentElement, btn=document.getElementById('theme');
+  let saved=null; try{ saved=localStorage.getItem('n26-theme'); }catch(e){}
+  function apply(t){ root.setAttribute('data-theme',t); btn.setAttribute('aria-label', t==='dark'?'Switch to light theme':'Switch to dark theme'); window.dispatchEvent(new Event('themechange')); }
+  apply(saved==='dark'?'dark':'light');
+  btn.onclick=()=>{ const t=root.getAttribute('data-theme')==='dark'?'light':'dark'; apply(t); try{ localStorage.setItem('n26-theme',t); }catch(e){} };
+})();
 (function skyline(){
   const c=document.getElementById('net'); if(!c) return; const x=c.getContext('2d');
-  function tint(x0,x1,H,rgb){ const g=x.createLinearGradient(0,H-160,0,H); g.addColorStop(0,'rgba('+rgb+',.55)'); g.addColorStop(1,'rgba(8,10,22,.95)'); return g; }
+  let day=true;
+  function tint(x0,x1,H,rgb){ const g=x.createLinearGradient(0,H-160,0,H); if(day){ g.addColorStop(0,'rgba('+rgb+',.45)'); g.addColorStop(1,'rgba(64,88,124,.55)'); } else { g.addColorStop(0,'rgba('+rgb+',.55)'); g.addColorStop(1,'rgba(8,10,22,.95)'); } return g; }
   function draw(){
+    day=document.documentElement.getAttribute('data-theme')!=='dark';
     const r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1, W=r.width, H=r.height;
     c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
     let seed=26; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
-    // stars
-    x.fillStyle='rgba(255,255,255,.55)';
-    for(let i=0;i<Math.round(W/12);i++){ const sx=rnd()*W, sy=rnd()*(H*0.55); x.globalAlpha=.25+rnd()*.5; x.beginPath(); x.arc(sx,sy,rnd()*1.2+.3,0,7); x.fill(); }
-    x.globalAlpha=1;
+    if(day){
+      // sun + soft clouds
+      const sx=W*.86, sy=H*.2, sg=x.createRadialGradient(sx,sy,0,sx,sy,90); sg.addColorStop(0,'rgba(255,236,170,.95)'); sg.addColorStop(.25,'rgba(255,224,140,.55)'); sg.addColorStop(1,'rgba(255,224,140,0)');
+      x.fillStyle=sg; x.beginPath(); x.arc(sx,sy,90,0,7); x.fill();
+      x.fillStyle='rgba(255,246,214,1)'; x.beginPath(); x.arc(sx,sy,20,0,7); x.fill();
+      x.fillStyle='rgba(255,255,255,.75)';
+      for(let i=0;i<Math.max(3,Math.round(W/260));i++){ const cx=rnd()*W*.8, cy=12+rnd()*H*.35, k=.6+rnd()*.6;
+        x.beginPath(); x.ellipse(cx,cy,46*k,13*k,0,0,7); x.ellipse(cx+26*k,cy-8*k,30*k,14*k,0,0,7); x.ellipse(cx-24*k,cy-4*k,26*k,11*k,0,0,7); x.fill(); }
+    } else {
+      x.fillStyle='rgba(255,255,255,.55)';
+      for(let i=0;i<Math.round(W/12);i++){ const sx=rnd()*W, sy=rnd()*(H*0.55); x.globalAlpha=.25+rnd()*.5; x.beginPath(); x.arc(sx,sy,rnd()*1.2+.3,0,7); x.fill(); }
+      x.globalAlpha=1;
+    }
     const base=H-10, s=Math.min(.5,Math.max(.3,W/2000)), third=W/3;
     // ---------- Atlanta: downtown towers ----------
     x.fillStyle=tint(0,third,H,'255,150,80');
@@ -275,7 +307,7 @@ document.getElementById('explore').onclick=()=>document.querySelector('.bar').sc
     for(const [w,h,k] of atl){ const ww=w*s, hh=h*s; if(ax+ww>third-10) break;
       if(k==='cyl'){ x.beginPath(); x.moveTo(ax,base); x.lineTo(ax,base-hh+ww/2); x.arc(ax+ww/2,base-hh+ww/2,ww/2,Math.PI,0); x.lineTo(ax+ww,base); x.fill(); }
       else { x.fillRect(ax,base-hh,ww,hh); if(k==='spire'){ x.beginPath(); x.moveTo(ax,base-hh); x.lineTo(ax+ww/2,base-hh-34*s); x.lineTo(ax+ww,base-hh); x.fill(); x.fillRect(ax+ww/2-1,base-hh-58*s,2,26*s); } }
-      x.save(); x.fillStyle='rgba(255,210,150,.35)'; for(let wy=base-hh+8;wy<base-6;wy+=9*s){ for(let wx=ax+4;wx<ax+ww-4;wx+=7*s){ if(rnd()<.18) x.fillRect(wx,wy,2,3); } } x.restore();
+      x.save(); x.fillStyle=day?'rgba(255,255,255,.45)':'rgba(255,210,150,.35)'; for(let wy=base-hh+8;wy<base-6;wy+=9*s){ for(let wx=ax+4;wx<ax+ww-4;wx+=7*s){ if(rnd()<.18) x.fillRect(wx,wy,2,3); } } x.restore();
       ax+=ww+4*s; }
     // ---------- Paris: Eiffel Tower + mansard rooftops ----------
     const p0=third, pw=third; x.fillStyle=tint(p0,p0+pw,H,'255,110,160');
@@ -299,9 +331,9 @@ document.getElementById('explore').onclick=()=>document.querySelector('.bar').sc
     // water line + reflection
     const wg=x.createLinearGradient(0,base,W,base); wg.addColorStop(0,'rgba(255,150,80,.35)'); wg.addColorStop(.5,'rgba(255,110,160,.35)'); wg.addColorStop(1,'rgba(60,200,200,.4)');
     x.fillStyle=wg; x.fillRect(0,base,W,1.5);
-    x.fillStyle='rgba(8,10,22,.9)'; x.fillRect(0,base+1.5,W,H-base);
+    x.fillStyle=day?'rgba(170,205,230,.9)':'rgba(8,10,22,.9)'; x.fillRect(0,base+1.5,W,H-base);
   }
-  draw(); let t; window.addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(draw,150);});
+  draw(); let t; window.addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(draw,150);}); window.addEventListener('themechange',draw);
 })();
 
 function setCity(code, push){ state.city=code; state.types.clear(); state.days.clear(); renderChips(); render(); updateHero(); if(push){ try{ history.replaceState(null,'','#'+CITY[code].slug);}catch(e){ location.hash=CITY[code].slug; } } }
