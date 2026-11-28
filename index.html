@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NeurIPS 2026 Side Events</title>
+<meta name="description" content="NeurIPS 2026 side events in Sydney, Atlanta and Paris, compiled by Nobin Sarwar.">
+<meta property="og:title" content="NeurIPS 2026 Side Events">
+<meta property="og:description" content="Side events across Sydney, Atlanta and Paris in one list.">
+<meta property="og:url" content="https://smsnobin77.github.io/neurips26-events/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column agenda; sticky city switcher + filters; days as dated sections, events as time-indexed rows */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#151a24; --muted:#5b6474; --line:#dfe3ea;
+  --accent:#2c4bd6; --accent-soft:#e7ecff; --official:#0f7a5c; --official-soft:#e2f4ec;
+  --warn:#9a5b00; --warn-soft:#fff2dc;
+  --font-display:"Schibsted Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f131b;--surface:#161b25;--fg:#e8ebf2;--muted:#98a2b5;--line:#283041;--accent:#8ea2ff;--accent-soft:#1f2850;--official:#5fd0a8;--official-soft:#123228;--warn:#f0b65c;--warn-soft:#352812;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f131b;--surface:#161b25;--fg:#e8ebf2;--muted:#98a2b5;--line:#283041;--accent:#8ea2ff;--accent-soft:#1f2850;--official:#5fd0a8;--official-soft:#123228;--warn:#f0b65c;--warn-soft:#352812;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 8px}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:8px 0 0;max-width:66ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.cities{display:flex;gap:8px;flex-wrap:wrap}
+.city{flex:1 1 180px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;display:grid;gap:2px}
+.city b{font-family:var(--font-display);font-size:18px;font-weight:700}
+.city span{color:var(--muted);font-size:12.5px}
+.city[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.city:focus-visible,.chip:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 10px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip-sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+.chip.date{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.count{color:var(--muted);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}
+main{padding-block:8px 40px}
+.day{margin-top:26px}
+.day h2{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.day h2 small{font-family:var(--font-body);font-weight:500;font-size:13px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.time{font-family:var(--font-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.body{min-width:0}
+.title{font-weight:600;font-size:15.5px;color:var(--fg);text-decoration:none}
+a.title:hover{text-decoration:underline;color:var(--accent)}
+.meta{color:var(--muted);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11.5px;letter-spacing:.02em;border-radius:4px;padding:1px 6px;background:var(--accent-soft);color:var(--accent)}
+.tag.off{background:var(--official-soft);color:var(--official)}
+.src{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.src.u{border-color:var(--accent);color:var(--accent)}
+.note{font-size:13px;margin-top:6px;color:var(--fg);opacity:.85}
+.note.warn{color:var(--warn);opacity:1}
+.empty{color:var(--muted);padding:30px 0}
+.credit{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;font-size:14px;color:var(--h-muted)}
+.credit b{color:var(--h-fg);font-weight:600}
+.foot{border-top:1px solid var(--line);padding-block:8px 40px;text-align:center}
+.foot .credit{color:var(--muted);margin-top:20px}
+.foot .credit b{color:var(--fg)}
+.foot .me a{background:var(--surface);border-color:var(--line);color:var(--fg)}
+.foot .me a:hover{border-color:var(--accent);color:var(--accent)}
+.contrib{margin:10px 0 0;color:var(--muted);font-size:13px}
+.contrib a{color:var(--accent)}
+@media (max-width:560px){.ev{grid-template-columns:1fr;gap:4px}.time{padding-top:0}}
+@media (prefers-reduced-motion:no-preference){.ev{transition:background .15s}.ev:hover{background:var(--surface)}}
+
+/* Hero: a departures board for the three host cities; dark in both themes */
+.hero{--h-fg:#eef1f7;--h-muted:#9aa4ba;--h-line:rgba(255,255,255,.12);--h-panel:rgba(7,9,18,.78);--h-accent:#5fd6cf;
+  position:relative;overflow:hidden;color:var(--h-fg);background:radial-gradient(700px 420px at 12% 105%,rgba(255,150,80,.34),transparent 70%),radial-gradient(700px 420px at 50% 110%,rgba(255,110,160,.30),transparent 70%),radial-gradient(700px 420px at 88% 105%,rgba(60,200,200,.34),transparent 70%),linear-gradient(180deg,#0a0f1e 0%,#121a33 55%,#1b1d38 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;padding-block:8px 12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--h-muted)}
+.me{display:flex;gap:6px}
+.me a{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--h-line);background:var(--h-panel);color:var(--h-fg)}
+.me a:hover{border-color:var(--h-accent);color:var(--h-accent)}
+.me svg{width:15px;height:15px;fill:currentColor}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;align-items:end;margin-top:6px}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(17px,4.6vw,34px);white-space:nowrap;line-height:1.1;letter-spacing:-.02em;margin:0;color:var(--h-fg)}
+.hero h1 span{color:var(--h-muted);font-weight:600}
+.intro p{margin:0;color:var(--h-muted);font-size:14px;max-width:48ch}
+.intro p b{color:var(--h-fg);font-weight:600}
+.board{margin-top:10px;border:1px solid var(--h-line);border-radius:12px;background:var(--h-panel);backdrop-filter:blur(6px);overflow:hidden}
+.bhead,.brow{display:grid;grid-template-columns:118px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:4px 16px}
+.bhead{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--h-muted);border-bottom:1px solid var(--h-line)}
+.bhead :last-child,.brow .n{text-align:right}
+.brow{width:100%;border:0;border-top:1px solid var(--h-line);background:transparent;color:var(--h-fg);font:inherit;text-align:left;cursor:pointer;position:relative}
+.bhead+.brow{border-top:0}
+.brow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:0}
+.brow:hover{background:rgba(255,255,255,.04)}
+.brow[aria-pressed="true"]{background:rgba(255,255,255,.07)}
+.brow[aria-pressed="true"]::before{opacity:1}
+.brow:focus-visible,.me a:focus-visible,.jump:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
+.flaps{display:flex;gap:3px}
+.flap{position:relative;display:grid;place-items:center;width:20px;height:26px;border-radius:3px;background:#05060c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:var(--font-mono);font-weight:500;font-size:15px;color:var(--c)}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.85)}
+.bcity b{display:block;font-family:var(--font-display);font-size:15px;line-height:1.2;font-weight:700}
+.bcity small{display:block;color:var(--h-muted);font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.st{white-space:nowrap;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.st.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.brow .n{font-family:var(--font-mono);font-size:16px;font-weight:500}
+.below{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--h-muted)}
+.below a,.jump{color:var(--h-fg);text-decoration:none;border-bottom:1px solid var(--h-line);background:none;border-top:0;border-left:0;border-right:0;font:inherit;padding:0;cursor:pointer}
+.below a:hover,.jump:hover{border-bottom-color:var(--h-accent);color:var(--h-accent)}
+@media (max-width:720px){
+  .intro{grid-template-columns:1fr;margin-top:12px}
+  .bhead{display:none}
+  .brow{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"code city n" "code bmeta bmeta";gap:2px 12px;padding:8px 12px}
+  .brow .code{grid-area:code}.brow .bcity{grid-area:city}.brow .n{grid-area:n}
+  .brow .bmeta{grid-area:bmeta;display:flex;gap:10px;flex-wrap:wrap;color:var(--h-muted)}
+  .flap{width:19px;height:25px;font-size:14px}
+  .bmeta .mono+.mono::before{content:"· ";color:var(--h-muted)}
+}
+@media (min-width:721px){.brow .bmeta{display:contents}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="topline"><span>NeurIPS 2026 Events</span></div>
+    <div class="intro">
+      <h1>Side events board <span>for NeurIPS 2026</span></h1>
+    </div>
+    <div class="board" aria-label="Host cities">
+      <div class="bhead" aria-hidden="true"><span>City</span><span>Venue</span><span>Dates</span><span>Local time</span><span>Status</span><span>Events</span></div>
+      <button class="brow" type="button" data-city="SYD" style="--c:#5fd6cf" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">S</span><span class="flap">Y</span><span class="flap">D</span></span><span class="bcity"><b>Sydney</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+      <button class="brow" type="button" data-city="ATL" style="--c:#ffa463" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">A</span><span class="flap">T</span><span class="flap">L</span></span><span class="bcity"><b>Atlanta</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+      <button class="brow" type="button" data-city="PAR" style="--c:#ff8bb3" aria-pressed="false"><span class="code flaps" aria-hidden="true"><span class="flap">P</span><span class="flap">A</span><span class="flap">R</span></span><span class="bcity"><b>Paris</b><small data-k="venue"></small></span><span class="bmeta"><span class="mono" data-k="dates"></span><span class="mono" data-k="now"></span><span class="st" data-k="st"></span></span><span class="n" data-k="n"></span></button>
+    </div>
+    <div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
+    <div class="below"><button class="jump" id="explore" type="button">Jump to the <span id="h-city">Sydney</span> list ↓</button><a id="share" href="#" target="_blank" rel="noopener">Share on X ↗</a></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="cities" role="tablist" aria-label="City">
+      <button class="city" role="tab" id="tab-sydney" data-city="SYD"><b>Sydney</b><span>Main conference · 4–12 Dec · AEDT</span></button>
+      <button class="city" role="tab" id="tab-atlanta" data-city="ATL"><b>Atlanta</b><span>Satellite · 9–13 Dec · ET</span></button>
+      <button class="city" role="tab" id="tab-paris" data-city="PAR"><b>Paris</b><span>Satellite · 8–17 Dec · CET</span></button>
+    </div>
+    <div class="filters">
+      <input class="search" id="q" type="search" placeholder="Search events, hosts, venues" aria-label="Search events">
+      <div class="chips" id="chips"></div>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<footer class="wrap foot">
+  <div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
+  <p class="contrib">Know an event that is missing? <a href="https://github.com/smsnobin77/neurips26-events" target="_blank" rel="noopener">Add it on GitHub</a>.</p>
+</footer>
+
+
+
+<script>
+let EVENTS = [];
+const CITY = {SYD:{name:'Sydney',slug:'sydney'},ATL:{name:'Atlanta',slug:'atlanta'},PAR:{name:'Paris',slug:'paris'}};
+const SRC = {E:'E14',G:'Guide',L:'LinkedIn',U:'Your list',C:'Community'};
+const TYPES = ['Official','Happy Hour','Dinner','Lunch','Breakfast','Reception','Networking','Fireside','Workshop','Active','Booth'];
+const LABEL = {Fireside:'Talk / panel','Happy Hour':'Happy hour',Active:'Run / outdoors',Booth:'Booth / 1:1'};
+let state = {city:'SYD', types:new Set(), days:new Set(), q:''};
+
+function fmt(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const ap=h>=12&&h<24?'PM':'AM'; let hh=h%12; if(hh===0) hh=12; return hh+(m?':'+String(m).padStart(2,'0'):'')+' '+ap; }
+function timeLabel(e){ if(!e.s) return 'Time TBA'; return e.e ? fmt(e.s)+' – '+fmt(e.e) : fmt(e.s); }
+function dayLabel(city,d){ if(d==='TBD') return ['Date to be confirmed','']; const dt=new Date(Date.UTC(2026,11,Number(d))); return [dt.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}), dt.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})]; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderChips(){
+  const box=document.getElementById('chips'); box.innerHTML='';
+  const present=new Set(EVENTS.filter(e=>e.c===state.city).flatMap(e=>e.g));
+  TYPES.filter(t=>present.has(t)).forEach(t=>{
+    const b=document.createElement('button'); b.className='chip'; b.type='button'; b.id='chip-'+t.replace(/\W/g,''); b.textContent=LABEL[t]||t;
+    b.setAttribute('aria-pressed', state.types.has(t)?'true':'false');
+    b.onclick=()=>{ state.types.has(t)?state.types.delete(t):state.types.add(t); renderChips(); render(); };
+    box.appendChild(b);
+  });
+  const days=[...new Set(EVENTS.filter(e=>e.c===state.city).map(e=>e.d))].sort((a,b)=>(a==='TBD')-(b==='TBD')||a.localeCompare(b));
+  if(days.length>1){
+    const sep=document.createElement('span'); sep.className='chip-sep'; sep.setAttribute('aria-hidden','true'); box.appendChild(sep);
+    days.forEach(d=>{
+      const b=document.createElement('button'); b.className='chip date'; b.type='button';
+      b.textContent = d==='TBD' ? 'Date TBC' : 'Dec '+Number(d);
+      b.setAttribute('aria-pressed', state.days.has(d)?'true':'false');
+      b.onclick=()=>{ state.days.has(d)?state.days.delete(d):state.days.add(d); renderChips(); render(); };
+      box.appendChild(b);
+    });
+  }
+}
+
+function render(){
+  document.querySelectorAll('.city').forEach(b=>b.setAttribute('aria-selected', b.dataset.city===state.city?'true':'false'));
+  const q=state.q.trim().toLowerCase();
+  const list=EVENTS.filter(e=>e.c===state.city)
+    .filter(e=>!state.types.size || e.g.some(t=>state.types.has(t)))
+    .filter(e=>!state.days.size || state.days.has(e.d))
+    .filter(e=>!q || (e.t+' '+e.h+' '+e.v+' '+e.n).toLowerCase().includes(q))
+    .sort((a,b)=>(a.d==='TBD')-(b.d==='TBD') || a.d.localeCompare(b.d) || (a.s||'99').localeCompare(b.s||'99') || a.t.localeCompare(b.t));
+  const total=EVENTS.filter(e=>e.c===state.city).length;
+  document.getElementById('count').textContent = list.length===total ? total+' events' : list.length+' of '+total+' events';
+  const main=document.getElementById('list');
+  if(!list.length){ main.innerHTML='<p class="empty">No events match. Clear the search or a filter to see more.</p>'; return; }
+  let html='', cur=null;
+  for(const e of list){
+    if(e.d!==cur){ if(cur!==null) html+='</section>'; cur=e.d; const [w,dt]=dayLabel(e.c,e.d); html+=`<section class="day"><h2>${w} <small>${dt}</small></h2>`; }
+    const title = e.u ? `<a class="title" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>` : `<span class="title">${esc(e.t)}</span>`;
+    const tags = e.g.map(t=>`<span class="tag${t==='Official'?' off':''}">${esc(LABEL[t]||t)}</span>`).join('');
+    const srcs = e.src.map(s=>`<span class="src${s==='U'?' u':''}">${SRC[s]}</span>`).join('');
+    const warn = /differ|lists|check|unconfirmed|Crossed out|closed|Sold out|Full/i.test(e.n);
+    html+=`<article class="ev"><div class="time">${timeLabel(e)}</div><div class="body">${title}<div class="meta">${esc(e.h)} · ${esc(e.v)}</div><div class="tags">${tags}${srcs}</div>${e.n?`<div class="note${warn?' warn':''}">${esc(e.n)}</div>`:''}</div></article>`;
+  }
+  html+='</section>'; main.innerHTML=html;
+}
+
+
+const HERO = {
+  SYD:{dates:'6 – 12 Dec',venue:'ICC Sydney',tz:'Australia/Sydney',start:'2026-12-06T09:00:00+11:00',end:'2026-12-12T23:59:00+11:00',label:'Sydney'},
+  ATL:{dates:'9 – 13 Dec',venue:'Georgia World Congress Center',tz:'America/New_York',start:'2026-12-09T09:00:00-05:00',end:'2026-12-13T23:59:00-05:00',label:'Atlanta'},
+  PAR:{dates:'9 – 13 Dec',venue:'Palais des Congrès',tz:'Europe/Paris',start:'2026-12-09T09:00:00+01:00',end:'2026-12-13T23:59:00+01:00',label:'Paris'}
+};
+const ACC={SYD:['#5fd6cf','#06201f'],ATL:['#ffa463','#2a1300'],PAR:['#ff8bb3','#2a0716']};
+const PAGE_URL='https://smsnobin77.github.io/neurips26-events/';
+function updateHero(){
+  document.getElementById('hero').style.setProperty('--h-accent',ACC[state.city][0]);
+  document.getElementById('h-city').textContent=HERO[state.city].label;
+  document.querySelectorAll('.brow').forEach(r=>{
+    const c=r.dataset.city, h=HERO[c];
+    r.setAttribute('aria-pressed', c===state.city?'true':'false');
+    r.querySelector('[data-k=venue]').textContent=h.venue;
+    r.querySelector('[data-k=dates]').textContent=h.dates;
+    r.querySelector('[data-k=n]').textContent=EVENTS.filter(e=>e.c===c).length;
+    r.setAttribute('aria-label', h.label+', '+h.venue+', '+h.dates);
+  });
+  const text='NeurIPS 2026 side events across Sydney, Atlanta and Paris: '+EVENTS.length+' in one list.';
+  document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(PAGE_URL+'#'+CITY[state.city].slug);
+  tick();
+}
+function tick(){
+  const now=new Date();
+  document.querySelectorAll('.brow').forEach(r=>{
+    const h=HERO[r.dataset.city], st=r.querySelector('[data-k=st]');
+    try{ r.querySelector('[data-k=now]').textContent=now.toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:h.tz}).replace(',',''); }catch(e){}
+    const s=new Date(h.start), e=new Date(h.end);
+    st.classList.toggle('live', now>=s && now<=e);
+    if(now<s){ const d=Math.ceil((s-now)/864e5); st.textContent='Opens in '+d+(d===1?' day':' days'); }
+    else if(now<=e) st.textContent='Live now';
+    else st.textContent='Closed';
+  });
+}
+setInterval(tick,30000);
+document.getElementById('explore').onclick=()=>document.querySelector('.bar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+(function skyline(){
+  const c=document.getElementById('net'); if(!c) return; const x=c.getContext('2d');
+  function tint(x0,x1,H,rgb){ const g=x.createLinearGradient(0,H-160,0,H); g.addColorStop(0,'rgba('+rgb+',.55)'); g.addColorStop(1,'rgba(8,10,22,.95)'); return g; }
+  function draw(){
+    const r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1, W=r.width, H=r.height;
+    c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+    let seed=26; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+    // stars
+    x.fillStyle='rgba(255,255,255,.55)';
+    for(let i=0;i<Math.round(W/12);i++){ const sx=rnd()*W, sy=rnd()*(H*0.55); x.globalAlpha=.25+rnd()*.5; x.beginPath(); x.arc(sx,sy,rnd()*1.2+.3,0,7); x.fill(); }
+    x.globalAlpha=1;
+    const base=H-10, s=Math.min(.5,Math.max(.3,W/2000)), third=W/3;
+    // ---------- Atlanta: downtown towers ----------
+    x.fillStyle=tint(0,third,H,'255,150,80');
+    let ax=8; const atl=[[40,70],[28,110],[46,90],[30,150],[52,130],[24,95],[44,175,'spire'],[34,120],[50,145,'cyl'],[30,85],[42,105],[26,70]];
+    for(const [w,h,k] of atl){ const ww=w*s, hh=h*s; if(ax+ww>third-10) break;
+      if(k==='cyl'){ x.beginPath(); x.moveTo(ax,base); x.lineTo(ax,base-hh+ww/2); x.arc(ax+ww/2,base-hh+ww/2,ww/2,Math.PI,0); x.lineTo(ax+ww,base); x.fill(); }
+      else { x.fillRect(ax,base-hh,ww,hh); if(k==='spire'){ x.beginPath(); x.moveTo(ax,base-hh); x.lineTo(ax+ww/2,base-hh-34*s); x.lineTo(ax+ww,base-hh); x.fill(); x.fillRect(ax+ww/2-1,base-hh-58*s,2,26*s); } }
+      x.save(); x.fillStyle='rgba(255,210,150,.35)'; for(let wy=base-hh+8;wy<base-6;wy+=9*s){ for(let wx=ax+4;wx<ax+ww-4;wx+=7*s){ if(rnd()<.18) x.fillRect(wx,wy,2,3); } } x.restore();
+      ax+=ww+4*s; }
+    // ---------- Paris: Eiffel Tower + mansard rooftops ----------
+    const p0=third, pw=third; x.fillStyle=tint(p0,p0+pw,H,'255,110,160');
+    let px=p0+10; while(px<p0+pw-10){ const ww=(30+rnd()*34)*s, hh=(34+rnd()*26)*s; if(px+ww>p0+pw-10) break; const cx=p0+pw/2; if(Math.abs((px+ww/2)-cx)<70*s){ px+=ww+3; continue; }
+      x.beginPath(); x.moveTo(px,base); x.lineTo(px,base-hh); x.lineTo(px+6*s,base-hh-12*s); x.lineTo(px+ww-6*s,base-hh-12*s); x.lineTo(px+ww,base-hh); x.lineTo(px+ww,base); x.fill();
+      x.fillRect(px+ww*.25,base-hh-20*s,4*s,9*s); x.fillRect(px+ww*.65,base-hh-18*s,4*s,7*s); px+=ww+3*s; }
+    const ex=p0+pw/2, eh=200*s, eb=56*s;
+    x.beginPath(); x.moveTo(ex-eb,base); x.quadraticCurveTo(ex-eb*.28,base-eh*.45,ex-3*s,base-eh); x.lineTo(ex+3*s,base-eh); x.quadraticCurveTo(ex+eb*.28,base-eh*.45,ex+eb,base);
+    x.lineTo(ex+eb*.55,base); x.quadraticCurveTo(ex,base-eh*.2,ex-eb*.55,base); x.closePath(); x.fill();
+    x.fillRect(ex-eb*.62,base-eh*.26,eb*1.24,5*s); x.fillRect(ex-eb*.34,base-eh*.52,eb*.68,4*s); x.fillRect(ex-1.2,base-eh-24*s,2.4,24*s);
+    // ---------- Sydney: Harbour Bridge + Opera House ----------
+    const s0=2*third; x.fillStyle=tint(s0,W,H,'60,200,200');
+    const b1=s0+18*s, b2=s0+third*.58, bh=78*s, deck=base-30*s;
+    x.fillRect(b1-10*s,deck-26*s,16*s,26*s+ (base-deck)); x.fillRect(b2-6*s,deck-26*s,16*s,26*s+(base-deck));
+    x.fillRect(b1,deck,b2-b1,4*s);
+    x.lineWidth=6*s; x.strokeStyle=x.fillStyle; x.beginPath(); x.moveTo(b1+4*s,deck); x.quadraticCurveTo((b1+b2)/2,deck-bh*2,b2,deck); x.stroke();
+    x.lineWidth=1.5; x.beginPath(); for(let t=0.08;t<0.95;t+=0.07){ const bx=b1+(b2-b1)*t; const yy=(1-t)*(1-t)*deck+2*(1-t)*t*(deck-bh*2)+t*t*deck; x.moveTo(bx,deck); x.lineTo(bx,yy+4); } x.stroke();
+    const ox=s0+third*.66, oy=base; x.fillRect(ox,oy-10*s,third*.32,10*s);
+    const sail=(sx,w,h,lean)=>{ x.beginPath(); x.moveTo(sx,oy-10*s); x.quadraticCurveTo(sx+w*lean,oy-10*s-h*1.15,sx+w,oy-10*s-h*.08); x.lineTo(sx+w,oy-10*s); x.closePath(); x.fill(); };
+    sail(ox+6*s,34*s,52*s,.15); sail(ox+28*s,30*s,44*s,.15); sail(ox+48*s,24*s,34*s,.15); sail(ox+66*s,22*s,28*s,.2);
+    // water line + reflection
+    const wg=x.createLinearGradient(0,base,W,base); wg.addColorStop(0,'rgba(255,150,80,.35)'); wg.addColorStop(.5,'rgba(255,110,160,.35)'); wg.addColorStop(1,'rgba(60,200,200,.4)');
+    x.fillStyle=wg; x.fillRect(0,base,W,1.5);
+    x.fillStyle='rgba(8,10,22,.9)'; x.fillRect(0,base+1.5,W,H-base);
+  }
+  draw(); let t; window.addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(draw,150);});
+})();
+
+function setCity(code, push){ state.city=code; state.types.clear(); state.days.clear(); renderChips(); render(); updateHero(); if(push){ try{ history.replaceState(null,'','#'+CITY[code].slug);}catch(e){ location.hash=CITY[code].slug; } } }
+document.querySelectorAll('.city,.brow').forEach(b=>b.onclick=()=>setCity(b.dataset.city,true));
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value; render();});
+function fromHash(){ const h=(location.hash||'').slice(1); const code=Object.keys(CITY).find(k=>CITY[k].slug===h); setCity(code||'SYD',false); }
+window.addEventListener('hashchange',fromHash);
+const CODE = {Sydney:'SYD',Atlanta:'ATL',Paris:'PAR'};
+fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  EVENTS = data.map(e=>({c:CODE[e.city],d:e.day,s:e.start,e:e.end,t:e.title,h:e.host,v:e.venue,u:e.link,g:e.tags,src:e.sources,n:e.note||''}));
+  fromHash();
+}).catch(()=>{ document.getElementById('list').innerHTML='<p class="empty">Could not load events.json.</p>'; });
+</script>
+</body>
+</html>
