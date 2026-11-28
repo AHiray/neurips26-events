@@ -289,10 +289,7 @@ setInterval(tick,30000);
     c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
     let seed=26; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
     if(day){
-      // sun + soft clouds
-      const sx=W*.86, sy=H*.2, sg=x.createRadialGradient(sx,sy,0,sx,sy,90); sg.addColorStop(0,'rgba(255,236,170,.95)'); sg.addColorStop(.25,'rgba(255,224,140,.55)'); sg.addColorStop(1,'rgba(255,224,140,0)');
-      x.fillStyle=sg; x.beginPath(); x.arc(sx,sy,90,0,7); x.fill();
-      x.fillStyle='rgba(255,246,214,1)'; x.beginPath(); x.arc(sx,sy,20,0,7); x.fill();
+      // soft clouds
       x.fillStyle='rgba(255,255,255,.75)';
       for(let i=0;i<Math.max(3,Math.round(W/260));i++){ const cx=rnd()*W*.8, cy=12+rnd()*H*.35, k=.6+rnd()*.6;
         x.beginPath(); x.ellipse(cx,cy,46*k,13*k,0,0,7); x.ellipse(cx+26*k,cy-8*k,30*k,14*k,0,0,7); x.ellipse(cx-24*k,cy-4*k,26*k,11*k,0,0,7); x.fill(); }
