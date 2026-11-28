@@ -2,8 +2,7 @@
 const fs = require('fs');
 const CITIES = ['Sydney', 'Atlanta', 'Paris'];
 const TAGS = ['Official', 'Happy Hour', 'Dinner', 'Lunch', 'Breakfast', 'Reception', 'Networking', 'Fireside', 'Workshop', 'Active', 'Booth'];
-const SOURCES = ['E', 'G', 'L', 'U', 'C'];
-const KEYS = ['city', 'day', 'start', 'end', 'title', 'host', 'venue', 'link', 'tags', 'sources', 'note'];
+const KEYS = ['city', 'day', 'start', 'end', 'title', 'host', 'venue', 'link', 'tags', 'note'];
 const time = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
 
 let data;
@@ -23,9 +22,8 @@ data.forEach((e, i) => {
   if (e.end && !time.test(e.end)) errors.push(`${at}: end must be HH:MM (24-hour) or ""`);
   if (e.end && !e.start) errors.push(`${at}: end is set but start is empty`);
   if (!e.title || typeof e.title !== 'string') errors.push(`${at}: title is required`);
-  if (e.link && !/^https:\/\//.test(e.link)) errors.push(`${at}: link must start with https://`);
+  if (!e.link || !/^https:\/\/\S+$/.test(e.link)) errors.push(`${at}: link is required and must start with https://`);
   if (!Array.isArray(e.tags) || !e.tags.length || e.tags.some(t => !TAGS.includes(t))) errors.push(`${at}: tags must be a non-empty list from ${TAGS.join(', ')}`);
-  if (!Array.isArray(e.sources) || !e.sources.length || e.sources.some(s => !SOURCES.includes(s))) errors.push(`${at}: sources must be a non-empty list from ${SOURCES.join(', ')}`);
   const key = [e.city, e.day, (e.title || '').toLowerCase().trim()].join('|');
   if (seen.has(key)) errors.push(`${at}: duplicate of another event with the same city, day and title`);
   seen.add(key);
