@@ -147,6 +147,17 @@ a.title:hover{text-decoration:underline;color:var(--accent)}
   .bmeta .mono+.mono::before{content:"· ";color:var(--h-muted)}
 }
 @media (min-width:721px){.brow .bmeta{display:contents}}
+
+/* Sunset sky for the light theme */
+:root:not([data-theme="dark"]) .hero{background:radial-gradient(900px 360px at 50% 100%,rgba(255,214,150,.75),transparent 70%),linear-gradient(180deg,#3b2e6e 0%,#7a3f8f 28%,#c4577e 52%,#f08a5d 76%,#fbc78a 100%);--h-accent:#ffd29a}
+:root:not([data-theme="dark"]) .hero h1{color:#fff;text-shadow:0 2px 14px rgba(40,20,70,.35)}
+:root:not([data-theme="dark"]) .hero .topline,:root:not([data-theme="dark"]) .hero .tools a{color:rgba(255,255,255,.88)}
+:root:not([data-theme="dark"]) .hero .tools a{border-bottom-color:rgba(255,255,255,.45)}
+:root:not([data-theme="dark"]) .intro .tagline{color:rgba(255,255,255,.88)}
+:root:not([data-theme="dark"]) .intro .tagline a{color:#fff}
+:root:not([data-theme="dark"]) .hero .board{background:rgba(255,255,255,.9)}
+:root:not([data-theme="dark"]) .hero .credit,:root:not([data-theme="dark"]) .hire{background:rgba(255,255,255,.9)}
+:root:not([data-theme="dark"]) .hire a{border-bottom-color:#c4577e}
 </style>
 </head>
 <body>
@@ -315,8 +326,8 @@ setInterval(tick,30000);
     c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
     let seed=26; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
     if(day){
-      // soft clouds
-      x.fillStyle='rgba(255,255,255,.75)';
+      // clouds off (sunset sky)
+      x.fillStyle='rgba(255,255,255,0)';
       for(let i=0;i<Math.max(3,Math.round(W/260));i++){ const cx=rnd()*W*.8, cy=12+rnd()*H*.35, k=.6+rnd()*.6;
         x.beginPath(); x.ellipse(cx,cy,46*k,13*k,0,0,7); x.ellipse(cx+26*k,cy-8*k,30*k,14*k,0,0,7); x.ellipse(cx-24*k,cy-4*k,26*k,11*k,0,0,7); x.fill(); }
     } else {
@@ -355,7 +366,7 @@ setInterval(tick,30000);
     // water line + reflection
     const wg=x.createLinearGradient(0,base,W,base); wg.addColorStop(0,'rgba(255,150,80,.35)'); wg.addColorStop(.5,'rgba(255,110,160,.35)'); wg.addColorStop(1,'rgba(60,200,200,.4)');
     x.fillStyle=wg; x.fillRect(0,base,W,1.5);
-    x.fillStyle=day?'rgba(170,205,230,.9)':'rgba(8,10,22,.9)'; x.fillRect(0,base+1.5,W,H-base);
+    x.fillStyle=day?'rgba(168,92,118,.88)':'rgba(8,10,22,.9)'; x.fillRect(0,base+1.5,W,H-base);
   }
   draw(); let t; window.addEventListener('resize',()=>{clearTimeout(t); t=setTimeout(draw,150);}); window.addEventListener('themechange',draw);
 })();
