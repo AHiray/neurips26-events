@@ -1,5 +1,9 @@
 # NeurIPS 2026 Side Events
 
+[![GitHub stars](https://img.shields.io/github/stars/smsnobin77/neurips26-events?style=social)](https://github.com/smsnobin77/neurips26-events/stargazers)
+
+If this board helps you plan NeurIPS week, please ⭐ star the repo.
+
 A single list of side events around NeurIPS 2026 in **Sydney** (main conference), **Atlanta** and **Paris**.
 
 **Live page:** https://smsnobin77.github.io/neurips26-events/
